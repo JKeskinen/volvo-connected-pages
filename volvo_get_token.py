@@ -33,7 +33,7 @@ API = "https://api.volvocars.com/connected-vehicle/v2/vehicles"
 
 REDIRECT = "https://jkeskinen.github.io/volvo-connected-pages/volvo-callback/"
 SCOPES = (
-    "openid offline_access "
+    "openid "
     "conve:commands conve:command_accessibility "
     "conve:lock conve:unlock conve:engine_start_stop "
     "conve:lock_status conve:engine_status conve:fuel_status "
