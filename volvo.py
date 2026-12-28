@@ -81,7 +81,8 @@ def post_token(form: dict, client_id: str, client_secret: str) -> dict:
 
 
 def api(method: str, path: str, access: str, api_key: str):
-    body = b"" if method == "POST" else None
+    # Volvo's API rejects a JSON POST with no body (HTTP 415), so send "{}".
+    body = b"{}" if method == "POST" else None
     req = urllib.request.Request(BASE + path, data=body, method=method)
     req.add_header("Authorization", "Bearer " + access)
     req.add_header("vcc-api-key", api_key)
