@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volvo Remote Access – OAuth callback</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#111}
+  code,textarea{font-family:ui-monospace,Consolas,monospace}
+  textarea{width:100%;min-height:4rem;margin-top:.5rem;padding:.5rem;box-sizing:border-box}
+  .box{background:#f4f4f4;border:1px solid #ddd;border-radius:8px;padding:1rem;margin-top:1rem}
+  button{margin-top:.5rem;padding:.4rem .8rem}
+  .muted{color:#666}
+</style>
+</head>
+<body>
+<h1>OAuth callback</h1>
+<p class="muted">After signing in with your Volvo ID you were redirected here.
+The authorization <code>code</code> below is what you exchange for a refresh
+token.</p>
+
+<div class="box">
+  <strong>Authorization code</strong>
+  <textarea id="code" readonly placeholder="(no ?code= found in the address bar)"></textarea>
+  <button onclick="copyCode()">Copy code</button>
+  <p class="muted" id="full"></p>
+</div>
+
+<script>
+  var p = new URLSearchParams(location.search);
+  var code = p.get('code') || '';
+  document.getElementById('code').value = code;
+  if (location.search) document.getElementById('full').textContent = 'Full query: ' + location.search;
+  function copyCode(){ var t=document.getElementById('code'); t.select(); document.execCommand('copy'); }
+</script>
+</body>
+</html>
